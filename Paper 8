@@ -1,0 +1,239 @@
+Python Coding Examination - Paper 2
+Pharmaceutical Manufacturing Analytics
+Duration
+60 minutes	Maximum Marks
+25	Environment
+Jupyter Notebook
+Question Pattern
+10 x 1 + 3 x 5	Dataset
+pharma_batches.csv	Level
+Intermediate to Hard
+Candidate Name: ________________________________    Employee/Student ID: ____________________
+Instructions
+• Attempt all questions. Write and execute your answers in a Jupyter Notebook.
+• Use the supplied file pharma_batches.csv. Do not modify the source file.
+• You may use Python standard-library modules, NumPy, Pandas and Matplotlib unless a question states otherwise.
+• Marks are awarded for correct logic and output. Minor syntax errors may receive partial credit where the intended approach is clear.
+• The paper is designed to be completed in one hour; keep solutions concise and reusable.
+Dataset Overview
+Column	Meaning
+batch_id	Unique batch identifier
+drug_name	Product name and strength
+therapeutic_area	Therapeutic category
+plant	Manufacturing location
+manufacture_date	Manufacture date
+expiry_date	Expiry date
+units_produced	Units manufactured
+units_rejected	Units rejected during quality checks
+unit_cost	Manufacturing cost per unit
+selling_price	Selling price per unit
+storage_temp_c	Recorded storage temperature in Celsius
+qc_score	Quality-control score; may contain missing values
+supplier	Primary material supplier
+distribution_region	Distribution region
+shipment_delay_days	Shipment delay in days
+recall_flag	1 if the batch was recalled, otherwise 0
+Each row represents one manufactured batch. The dataset contains 180 synthetic records. Some qc_score values are missing intentionally.
+Recommended setup cell:
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('pharma_batches.csv', parse_dates=['manufacture_date', 'expiry_date'])
+Section A - Short Coding Tasks (10 marks)
+Each question carries 1 mark. Aim for a compact solution; extensive formatting is not required.
+Q1. Functions  [1 mark]
+Create a function named net_units() that accepts units_produced and an optional units_rejected argument whose default is 0. Return the number of usable units. Demonstrate it once with both arguments and once using only units_produced.
+Q2. Exception Handling  [1 mark]
+Write a short try/except block that attempts to convert the value "not_recorded" to a float. If conversion fails, store np.nan in a variable named score instead of stopping execution.
+Q3. File Handling  [1 mark]
+Using a context manager, write the batch_id values of all rows where recall_flag == 1 to a text file named recalled_batches.txt, one batch ID per line.
+Q4. Modules  [1 mark]
+Import only ceil from Python's math module. For the first row of the dataset, calculate how many cartons are required for the usable units if one carton can hold 120 units. Use ceil so a partially filled final carton is counted.
+Q5. Pandas  [1 mark]
+Create a DataFrame named high_quality containing only batches whose qc_score is at least 92 and whose shipment_delay_days is 2 or less. Display only batch_id, drug_name, plant and qc_score.
+Q6. Pandas Aggregation  [1 mark]
+Find the mean shipment_delay_days for each plant and display the plant with the highest mean delay.
+Q7. NumPy  [1 mark]
+Using np.where(), create a new column named temp_status. Label a row "Normal" when storage_temp_c is between 20 and 25 inclusive; otherwise label it "Review".
+Q8. NumPy and Missing Data  [1 mark]
+Calculate the median of qc_score while ignoring missing values using a NumPy function, and use that median to fill the missing qc_score values.
+Q9. Data Visualization  [1 mark]
+Calculate the rejection percentage for each plant using total units_rejected / total units_produced * 100, then create a bar chart comparing the plants. Add a meaningful title and y-axis label.
+Q10. OOP  [1 mark]
+Create a class BatchCheck with attributes batch_id and qc_score. Add a method status() that returns "Pass" when qc_score is at least 80 and "Review" otherwise. Create one object and call the method.
+Section B - Applied Coding Problems (15 marks)
+Each question carries 5 marks. Focus on correct design and concise, reusable code.
+Q11. Functions + Pandas + Validation  [5 marks]
+Write a function plant_summary(data, plant_name) that analyses one manufacturing plant.
+• If plant_name does not exist in data["plant"], raise ValueError with a clear message.
+• For the selected plant, calculate rejection_pct = units_rejected / units_produced * 100.
+• Return a one-row DataFrame containing: plant, batches, total_net_units, avg_qc_score and avg_rejection_pct.
+• Call the function once for any valid plant and display the returned DataFrame.
+Q12. NumPy + Pandas + Visualization  [5 marks]	
+Create an operational review flag and use it to compare manufacturing plants.
+• Create a column review_flag using NumPy. A batch should be labelled "Review" if storage_temp_c is outside 20-25 inclusive OR qc_score is below 82. Missing qc_score values should also be labelled "Review". All other rows should be labelled "OK".
+• Create a summary showing, for each plant, the percentage of batches labelled "Review".
+• Sort the summary from highest to lowest review percentage.
+• Plot the review percentage by plant as a bar chart with clear labels.
+Q13. OOP + Pandas + File Handling  [5 marks]
+Create a reusable class named PharmaReport for generating a product-level summary.
+• The DataFrame must be passed when an object is created and stored as an instance attribute. Class methods should use this stored DataFrame.
+• Implement product_summary() to return one row per drug_name with total units_produced, total units_rejected, mean qc_score and mean shipment_delay_days.
+• Implement export_summary(path) to save the product summary as a CSV file. Use exception handling: return True if the file is written successfully and False if writing fails.
+• Create an object using df, display the first five rows of product_summary(), and export the summary to pharma_summary.csv.
+--- End of Question Paper ---
+	
+
+
+
+
+
+
+
+
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from math import ceil
+
+df = pd.read_csv("bank_loan_applications.csv")
+
+# Q1
+def income_limit(monthly_income, multiplier=8):
+    return monthly_income * multiplier
+
+print(income_limit(df.loc[0, "monthly_income"]))
+
+# Q2
+size_label = lambda amount: "Large" if amount > 500000 else "Regular"
+print(size_label(df.loc[0, "requested_amount"]))
+
+# Q3
+def safe_score(value):
+    try:
+        return float(value)
+    except (ValueError, TypeError):
+        return np.nan
+
+print(safe_score("invalid"))
+
+# Q4
+rejected_ids = df.loc[df["decision_status"] == "Rejected", "application_id"].head(5)
+with open("rejected_ids.txt", "w") as file:
+    file.write("\n".join(rejected_ids.astype(str)))
+
+# Q5
+blocks_required = ceil(df["requested_amount"].max() / 50000)
+print(blocks_required)
+
+# Q6
+print(df.loc[
+    (df["employment_type"] == "Self-Employed") & (df["region"] == "South"),
+    ["application_id", "requested_amount", "processing_hours"]
+])
+
+# Q7
+df["is_approved"] = df["decision_status"] == "Approved"
+print(df.groupby("channel")["is_approved"].sum())
+
+# Q8
+df["processing_status"] = np.where(
+    df["processing_hours"] <= 24, "Quick", "Delayed"
+)
+
+# Q9
+df["loan_purpose"].value_counts().plot(kind="bar", color="steelblue")
+plt.title("Number of Loan Applications by Purpose")
+plt.xlabel("Loan Purpose")
+plt.ylabel("Number of Applications")
+plt.tight_layout()
+plt.show()
+
+# Q10
+class LoanApplication:
+    def __init__(self, requested_amount, approved_amount):
+        self.requested_amount = requested_amount
+        self.approved_amount = approved_amount
+
+    def funded_fraction(self):
+        return self.approved_amount / self.requested_amount
+
+application = LoanApplication(
+    df.loc[0, "requested_amount"],
+    df.loc[0, "approved_amount"]
+)
+print(application.funded_fraction())
+
+
+# Q11
+def channel_summary(data, channel):
+    if channel not in data["channel"].unique():
+        raise ValueError(f"Channel '{channel}' does not exist in the dataset.")
+
+    subset = data[data["channel"] == channel]
+    return pd.DataFrame({
+        "channel": [channel],
+        "application_count": [len(subset)],
+        "approval_rate_pct": [
+            (subset["decision_status"] == "Approved").mean() * 100
+        ],
+        "average_processing_hours": [subset["processing_hours"].mean()],
+        "average_credit_score": [subset["credit_score"].mean()]
+    })
+
+print(channel_summary(df, "Web"))
+
+
+# Q12
+df["annual_income"] = df["monthly_income"] * 12
+df["request_income_ratio"] = df["requested_amount"] / df["annual_income"]
+
+conditions = [
+    df["request_income_ratio"] <= 0.50,
+    (df["request_income_ratio"] > 0.50) &
+    (df["request_income_ratio"] <= 1.00),
+    df["request_income_ratio"] > 1.00
+]
+choices = ["Conservative", "Moderate", "High"]
+
+df["exposure_class"] = np.select(conditions, choices, default="Unknown")
+
+exposure_summary = (
+    df.groupby("exposure_class")
+      .agg(
+          application_count=("application_id", "count"),
+          approval_rate_pct=("is_approved", lambda x: x.mean() * 100)
+      )
+      .reindex(["Conservative", "Moderate", "High"])
+)
+
+print(exposure_summary)
+
+exposure_summary["application_count"].plot(kind="bar", color="orange")
+plt.title("Application Counts by Loan Exposure Class")
+plt.xlabel("Exposure Class")
+plt.ylabel("Number of Applications")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.show()
+
+lowest_class = exposure_summary["approval_rate_pct"].idxmin()
+# The exposure class with the lowest approval rate is stored in lowest_class.
+print("Lowest approval rate:", lowest_class)
+
+
+# Q13
+class LoanReport:
+    def __init__(self, data):
+        if data.empty:
+            raise ValueError("The DataFrame cannot be empty.")
+        self.data = data
+
+    def purpose_summary(self):
+        return (
+            self.data.groupby("loan_purpose")
+            .agg(
+                application_count=("application_id
+
