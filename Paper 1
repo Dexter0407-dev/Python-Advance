@@ -1,0 +1,80 @@
+PYTHON CODING EXAMINATION
+Duration	60 minutes	Maximum Marks	25
+
+Instructions
+•	Answer all questions in a Jupyter Notebook and run the cells used for your final answer.
+•	Use the supplied file telecom_support_tickets.csv and load it into a Pandas DataFrame named df.
+•	You may use Python standard-library modules, Pandas, NumPy and Matplotlib unless a question states otherwise.
+•	Do not hardcode expected final outputs; your code should work from the supplied dataset.
+•	For visualizations, choose an appropriate chart unless a chart type is explicitly stated.
+•	A small number of customer_rating values are intentionally missing. Handle them only where relevant.
+Dataset Schema
+Column	Meaning
+ticket_id	Unique ticket identifier
+ticket_date	Date on which the support ticket was created
+customer_segment	Consumer, SMB or Enterprise
+region	Customer region: North, South, East or West
+issue_type	Network, Billing, SIM/eSIM, Device or Account Access
+channel	Call, Chat, Email or App
+priority	Low, Medium, High or Critical
+resolution_hours	Hours taken to resolve the ticket
+sla_hours	Resolution SLA applicable to the ticket
+agent_experience_years	Experience of the handling agent in years
+customer_rating	Customer rating from 1 to 5; some values are missing
+reopened_flag	Whether the ticket was reopened: Yes/No
+escalated_flag	Whether the ticket was escalated: Yes/No
+
+
+
+Starter code: import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+
+
+SECTION A - SHORT CODING TASKS
+10 x 1 = 10 marks | Aim to spend about 20 minutes on this section.
+Q1.  [1 mark]
+Write a function named sla_margin() that accepts resolution_hours and an optional sla_hours argument with a default value of 24. Return the remaining SLA hours as sla_hours - resolution_hours. Demonstrate it using the first row of df.
+Q2. [1 mark]
+Create a lambda function named speed_label that returns "Fast" when a resolution time is 12 hours or less and "Standard" otherwise. Use it on df.loc[0, "resolution_hours"].
+Q3. [1 mark]
+Write a function safe_rating(value) that attempts to convert value to float. If conversion fails because of ValueError or TypeError, return np.nan. Demonstrate it once with an invalid value.
+Q4. [1 mark]
+Select the first five ticket_id values where escalated_flag is "Yes" and write only those IDs to a text file named escalated_ids.txt using a with statement.
+Q5. [1 mark]
+Import ceil from Python's math module and calculate how many complete 8-hour work shifts would be needed to cover the single longest resolutionhours value in the dataset.shifts
+Q6. [1 mark]
+Display ticket_id, issue_type and resolution_hours for tickets where customer_segment is "Enterprise" and region is "South".
+Q7. [1 mark]
+Create a Boolean column named sla_breached using resolution_hours > sla_hours. Then display the number of breached tickets for each priority.
+Q8. [1 mark]
+Use np.where() to create a new column named resolution_status containing "Within SLA" when resolution_hours <= sla_hours and "Breach" otherwise.
+Q9. [1 mark]
+Create one appropriate visualization showing the number of support tickets received through each channel. Include meaningful title and axis labels.
+Q10. [1 mark]
+Define a class Ticket with attributes ticket_id, resolution_hours and sla_hours. Add a method is_breached() that returns True when resolution_hours is greater than sla_hours. Instantiate it using the first row of df and call the method.
+
+ SECTION B - APPLICATION-BASED CODING
+3 x 5 = 15 marks | Aim to spend about 32-34 minutes on this section.
+Q11. [5 marks]
+Management wants a reusable regional support summary. Write a function region_summary(data, region) that:
+•	checks whether the requested region exists in data; if it does not, raise ValueError with a clear message;
+•	filters the dataset to that region;
+•	returns a one-row DataFrame containing ticket_count, average_resolution_hours, sla_breach_rate_pct, and average_customer_rating;
+•	calculates SLA breach rate as the percentage of tickets where resolution_hours > sla_hours; and
+•	ignores missing customer_rating values when calculating the average rating. Demonstrate the function with one valid region.
+Q12. [5 marks]
+Create a resolution-risk analysis for the support team:
+•	create resolution_ratio = resolution_hours / sla_hours;
+•	using np.select(), classify each ticket as "Healthy" when the ratio is <= 0.75, "At Risk" when it is > 0.75 and <= 1.00, and "Breached" when it is > 1.00;
+•	produce a summary showing the number of tickets in each risk class and the mean customer_rating for each class, ignoring missing ratings;
+•	create one appropriate visualization comparing ticket counts across the three risk classes; and
+•	write one brief Python comment below the visualization identifying which class has the lowest average customer rating.
+Q13. [5 marks]
+Create a reusable class named SupportReport. The DataFrame must be passed when the object is created and stored as an instance attribute. All methods must use this stored DataFrame.
+•	The constructor should accept data and raise ValueError if data is empty.
+•	Create a method issue_summary() that returns one row per issue_type with ticket_count, average_resolution_hours, and sla_breach_rate_pct.
+•	Create a method export_summary(filename) that writes the result of issue_summary() to a CSV file using try/except. Return True when the export succeeds and False when it fails.
+•	Instantiate the class using df, display the summary, and export it as issue_summary.csv.
