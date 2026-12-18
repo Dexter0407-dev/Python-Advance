@@ -1,0 +1,86 @@
+PYTHON 
+Duration	90 Minutes
+Total Marks	25
+
+Instructions
+•	Answer all questions using executable Python code.
+•	Load the provided dataset into a DataFrame named df before starting.
+•	Do not hard-code values that can be derived from the dataset.
+•	This is the retake version: questions cover the same skills as Attempt 1, with clearer steps and hints to guide you.
+•	Where a later question needs a derived column already created, you may reuse it.
+•	Section A: 10 × 1 mark = 10 marks. Section B: 3 × 5 marks = 15 marks.
+Dataset Fields
+Field	Description
+flight_id	Unique identifier assigned to each flight record.
+flight_date	Date on which the flight was scheduled/operated.
+airline	Airline operating the flight. Some values may be missing.
+origin	Departure airport code.
+destination	Arrival airport code.
+distance_km	Distance between origin and destination in kilometres.
+scheduled_duration_min	Scheduled flight duration in minutes.
+delay_min	Flight delay in minutes. Some values may be missing.
+passengers	Number of passengers travelling on the flight.
+ticket_price	Average ticket price associated with the flight record.
+baggage_kg	Total baggage carried on the flight in kilograms.
+cancelled	Indicates whether the flight was cancelled (Yes/No).
+satisfaction_score	Passenger satisfaction score. Some values may be missing.
+aircraft_type	Aircraft model/type used for the flight. Some values may be missing.
+
+ Section A — 10 × 1 Mark
+Q1. Write a function estimated_revenue(passengers, ticket_price) that returns passengers × ticket_price. Call the function using the passengers and ticket_price values from the first row of df, and print the result. [1 mark]
+Q2. Convert the delay_min column into a NumPy array after removing missing values. Without using an explicit loop, calculate the 75th percentile delay and print all delay values above that percentile. [1 mark]
+Hint: Use dropna(), np.percentile(), and boolean indexing.
+Q3. Print the names of all columns in df that contain at least one missing value, along with the number of missing values in each. [1 mark]
+Hint: df.isnull().sum() gives the missing-value count for every column.
+Q4. Create a new column estimated_revenue = passengers × ticket_price. Display the 5 flights with the highest estimated revenue, showing only flight_id, airline, and estimated_revenue. [1 mark]
+Q5. Write code that attempts to open a file named flight_notes.txt for reading. If the file does not exist, catch the error and print "Flight notes file unavailable" instead of stopping execution. [1 mark]
+Hint: Use try / except FileNotFoundError.
+Q6. Using a lambda function with apply(), create a new column called delay_status: "Delayed" if delay_min is greater than 30, otherwise "On Time". Missing delay_min values should not cause the code to fail. [1 mark]
+Q7. Import only the ceil function from Python's math module. Calculate the average number of passengers across all flights, round it up to the next whole number, and print the result. [1 mark]
+Q8. Create a new DataFrame called long_non_cancelled containing only flights where distance_km is greater than 1500 and cancelled is "No". Do not modify the original df. [1 mark]
+Q9. Group the data by origin, calculate the total number of passengers, and display only the top 3 origin airports with the highest passenger count. Sort the result from highest to lowest. [1 mark]
+Q10. Using Matplotlib or Pandas .plot(), create a bar chart showing total passengers by airline. Handle missing airline values sensibly. Add a chart title, x-axis label, and y-axis label. [1 mark]
+Section B — 3 × 5 Marks
+Q11. Airline Performance Analysis [5 marks]
+An operations manager wants to compare performance across airlines.
+1.	Create estimated_revenue = passengers × ticket_price if the column has not already been created. [1 mark]
+2.	Replace missing airline values with "Unknown" using fillna(). For each airline, calculate total estimated_revenue, total passengers, average delay_min, and cancellation rate = (number of cancelled flights / total flights) × 100. [1.5 marks]
+3.	Sort the summary by total estimated_revenue in descending order. [0.5 mark]
+4.	Rename the output columns using clear labels such as Total Estimated Revenue, Total Passengers, Average Delay, and Cancellation Rate %, then display the summary. [0.5 mark]
+5.	Plot total estimated revenue by airline using an appropriate bar chart with a meaningful title and labelled axes. [1 mark]
+6.	Your code should not fail because of missing airline values. [0.5 mark]
+Hint: You can create a temporary numeric cancellation indicator such as 1 for "Yes" and 0 for "No" before aggregating.
+Q12. AirlineAnalyzer Class [5 marks]
+Create a class named AirlineAnalyzer that wraps the reporting logic below. Complete the following skeleton:
+class AirlineAnalyzer:
+
+    def __init__(self, data):
+        self.data = data.copy()
+
+        if 'estimated_revenue' not in self.data.columns:
+            # TODO: calculate estimated_revenue
+            pass
+
+    def aircraft_summary(self):
+        # TODO: calculate total passengers and
+        # total estimated revenue by aircraft type
+        pass
+
+    def top_routes(self, n=5):
+        # TODO: return the top n routes
+        # by total estimated revenue
+        pass
+1.	Complete __init__() so that a copy of the supplied DataFrame is stored inside the object and estimated_revenue is created only when it does not already exist. [1 mark]
+2.	Complete aircraft_summary() to return total estimated_revenue and total passengers for each aircraft_type. Handle missing aircraft types sensibly. [1.5 marks]
+3.	Complete top_routes(n=5). Create a route using origin + "-" + destination, then return the top n routes ranked by total estimated_revenue. [1.5 marks]
+4.	Create an object using df and display the output of both methods. Both methods must use the DataFrame stored inside the object and must not depend on the global df. [1 mark]
+Q13. Monthly Airline Performance Report [5 marks]
+An airline business team wants a reusable monthly performance report. Write a function monthly_airline_report(data, output_file) that performs the following steps.
+1.	Work on a copy of data and convert flight_date to datetime using pd.to_datetime(). [0.5 mark]
+2.	Create a month column in YYYY-MM format, e.g. using dt.to_period("M").astype(str). [0.5 mark]
+3.	Calculate estimated_revenue if it does not already exist. Then group by month and calculate total estimated_revenue, total passengers, average delay_min, average satisfaction_score, and cancellation percentage = (cancelled flights / total flights) × 100. [1.5 marks]
+4.	Build a summary DataFrame with clear and readable column names. [0.5 mark]
+5.	Save the summary to output_file as a CSV without the DataFrame index. [0.5 mark]
+6.	Return the summary DataFrame. [0.5 mark]
+7.	Wrap the file-writing operation inside try/except. If writing fails because of an invalid path or another file-related problem, print a meaningful message rather than allowing the program to crash. [0.5 mark]
+8.	Call the function using df and save the result as monthly_airline_performance.csv. [0.5 mark]
