@@ -1,0 +1,77 @@
+PYTHON CODING EXAMINATION - PAPER 4
+Banking - Loan Application Operations
+Name	________________________	Employee ID	________________________
+Duration	60 minutes	Maximum Marks	25
+
+Instructions
+•	Answer all questions in a Jupyter Notebook and run the cells used for your final answer.
+•	Use the supplied file bank_loan_applications.csv and load it into a Pandas DataFrame named df.
+•	You may use Python standard-library modules, Pandas, NumPy and Matplotlib unless a question states otherwise.
+•	Do not hardcode expected final outputs; your code should work from the supplied dataset.
+•	For visualizations, choose an appropriate chart unless a chart type is explicitly stated.
+•	A small number of credit_score values are intentionally missing. Handle them only where relevant.
+Dataset Schema
+Column	Meaning
+application_id	Unique loan-application identifier
+application_date	Date on which the application was received
+region	Applicant region: North, South, East or West
+channel	Mobile App, Web, Branch or Partner
+loan_purpose	Personal, Auto, Education or Home Improvement
+employment_type	Salaried or Self-Employed
+monthly_income	Applicant monthly income in INR
+requested_amount	Loan amount requested in INR
+approved_amount	Amount approved in INR; 0 for rejected applications
+credit_score	Applicant credit score; a few values are missing
+debt_to_income_pct	Debt-to-income percentage
+processing_hours	Hours taken to reach a decision
+decision_status	Approved or Rejected
+manual_review_flag	Whether manual review was required: Yes/No
+Starter code: import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("bank_loan_applications.csv")
+SECTION A - SHORT CODING TASKS
+10 x 1 = 10 marks | Aim to spend about 20 minutes on this section.
+Q1. Functions [1 mark]
+Write a function named income_limit() that accepts monthly_income and an optional multiplier argument with a default value of 8. Return monthly_income * multiplier. Demonstrate it using the first row of df.
+Q2. Types of Functions [1 mark]
+Create a lambda function named size_label that returns "Large" when a requested loan amount is greater than 500000 and "Regular" otherwise. Use it on df.loc[0, "requested_amount"].
+Q3. Exception Handling [1 mark]
+Write a function safe_score(value) that attempts to convert value to float. If conversion fails because of ValueError or TypeError, return np.nan. Demonstrate it once with an invalid value.
+Q4. File Handling [1 mark]
+Select the first five application_id values where decision_status is "Rejected" and write only those IDs to a text file named rejected_ids.txt using a with statement.
+Q5. Modules [1 mark]
+Import ceil from Python's math module and calculate how many 50000-INR blocks are required to cover the single largest requested_amount in the dataset
+Q6. Pandas Filtering [1 mark]
+Display application_id, requested_amount and processing_hours for applications where employment_type is "Self-Employed" and region is "South".
+data
+Q8. NumPy [1 mark]
+Use np.where() to create a new column named processing_status containing "Quick" when processing_hours <= 24 and "Delayed" otherwise.
+Q9. Data Visualization [1 mark]
+Create one appropriate visualization showing the number of applications for each loan_purpose. Include a meaningful title and axis labels.
+Q10. OOP [1 mark]
+Define a class LoanApplication with attributes requested_amount and approved_amount. Add a method funded_fraction() that returns approved_amount / requested_amount. Instantiate it using the first row of df and call the method.
+
+ SECTION B - APPLICATION-BASED CODING
+3 x 5 = 15 marks | Aim to spend about 32-34 minutes on this section.
+Q11. Functions + Pandas + Validation [5 marks]
+Management wants a reusable channel-level application summary. Write a function channel_summary(data, channel) that:
+•	checks whether the requested channel exists in data; if it does not, raise ValueError with a clear message;
+•	filters the dataset to that channel;
+•	returns a one-row DataFrame containing application_count, approval_rate_pct, average_processing_hours, and average_credit_score;
+•	calculates approval rate as the percentage of applications where decision_status is "Approved"; and
+•	ignores missing credit_score values when calculating the average credit score. Demonstrate the function with one valid channel.
+Q12. NumPy + Pandas + Visualization [5 marks]
+Create a loan-exposure analysis for the applications:
+•	create annual_income = monthly_income * 12 and request_income_ratio = requested_amount / annual_income;
+•	using np.select(), classify each application as "Conservative" when the ratio is <= 0.50, "Moderate" when it is > 0.50 and <= 1.00, and "High" when it is > 1.00;
+•	produce a summary showing the number of applications and approval_rate_pct for each exposure class;
+•	create one appropriate visualization comparing application counts across the three exposure classes; and
+•	write one brief Python comment below the visualization identifying which exposure class has the lowest approval rate.
+Q13. OOP + Pandas + File Handling [5 marks]
+Create a reusable class named LoanReport. The DataFrame must be passed when the object is created and stored as an instance attribute. All methods must use this stored DataFrame.
+•	The constructor should accept data and raise ValueError if data is empty.
+•	Create a method purpose_summary() that returns one row per loan_purpose with application_count, approval_rate_pct, and total_approved_amount.
+•	Create a method export_summary(filename) that writes the result of purpose_summary() to a CSV file using try/except. Return True when the export succeeds and False when it fails.
+•	Instantiate the class using df, display the summary, and export it as loan_purpose_summary.csv.
