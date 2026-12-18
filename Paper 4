@@ -1,0 +1,74 @@
+PYTHON
+Duration	90 Minutes	Total Marks	25
+
+Instructions
+●	Answer all questions using executable Python code.
+●	Load the provided dataset into a DataFrame named df before starting.
+●	Do not hard-code values that can be derived from the dataset.
+●	This is the retake version: questions cover the same skills as Attempt 1, with clearer steps and hints to guide you. Read each hint before writing code — it points to the exact method or pattern expected.
+●	Where a later question needs net_sales, you may reuse the column you already created — you do not need to recompute it from scratch each time.
+●	Section A: 10 × 1 mark = 10 marks. Section B: 3 × 5 marks = 15 marks.
+Dataset Fields
+Field	Description	Field	Description
+invoice_id	Unique identifier assigned to each sales invoice.	units_sold	Number of units of the product sold in the transaction.
+invoice_date	Date on which the sales transaction was recorded.	unit_price	Selling price per unit of the product before discount.
+region	Geographical sales region, such as North, South, East, or West.	discount_pct	Percentage discount applied to the transaction. A value of 10 represents a 10% discount.
+city	City in which the transaction took place.	returned_units	Number of units from the transaction that were returned.
+channel	Sales/distribution channel through which the product was sold, such as General Trade or Modern Trade.	stock_on_hand	Available inventory of the product at the time of the recorded observation.
+category	Broad CPG product category, such as Beverages, Snacks, Personal Care, or Home Care.	promotion_flag	Indicates whether the product was under a promotion (Yes/No).
+brand	Brand associated with the product.	customer_rating	Customer rating associated with the transaction/product experience. Some values may be missing.
+product	Specific product or SKU sold in the transaction.		
+
+Section A — 10 × 1 Mark
+Q1. Write a function gross_sales(units, price) that returns units × price. Call it using the units_sold and unit_price values from the first row of df, and print the result.  [1 mark]
+Q2. Convert the units_sold column into a NumPy array. Without using an explicit loop, find the 75th percentile value and print all values above it.  [1 mark]
+Hint: np.percentile() gives the cutoff; boolean indexing (arr[arr > cutoff]) gives the values above it.
+Q3. Print the names of all columns in df that contain at least one missing value, along with the count of missing values in each.  [1 mark]
+Hint: df.isnull().sum() gives counts per column; filter to keep only counts greater than 0.
+Q4. Add a new column net_sales = units_sold × unit_price × (1 - discount_pct/100). Then display the 5 rows with the highest net_sales, showing only invoice_id, product, and net_sales.  [1 mark]
+Q5. Write code that tries to open promo_notes.txt for reading. If the file does not exist, catch the error and print "Promotion file unavailable" instead of stopping execution.  [1 mark]
+Hint: Use try / except FileNotFoundError.
+Q6. Using a lambda function with apply(), create a column stock_status: "Low" if stock_on_hand is below 50, otherwise "Sufficient".  [1 mark]
+Q7. Import only the ceil function from Python's math module (from math import ceil). Use it to round the average of units_sold up to the next whole number, and print the result.  [1 mark]
+Q8. Create a new DataFrame ecom_promo containing only rows where channel is "E-commerce" and promotion_flag is "Yes". Do not modify the original df.  [1 mark]
+Hint: Filter into a new variable; df itself should be unchanged after this step.
+Q9. Group by city, sum returned_units, and print only the top 3 cities with their total returned units, sorted highest first.  [1 mark]
+Q10. Using matplotlib or pandas' .plot(), create a bar chart of total units_sold by category. Add a title and label both axes.  [1 mark]
+Section B — 3 × 5 Marks
+Q11. A category manager wants to compare commercial performance across channels.  [5 marks]
+●	Create net_sales = units_sold × unit_price × (1 - discount_pct/100), if not already created. [1]
+●	Replace any missing channel values with "Unknown" using fillna(). For each channel, calculate: total net_sales, total units_sold, average discount_pct, and return rate = (sum of returned_units / sum of units_sold) × 100. [1.5]
+●	Sort the summary by total net_sales, descending. [0.5]
+●	Rename the columns to clear labels, e.g. Total Net Sales, Total Units Sold, Avg Discount %, Return Rate %, then print the table. [0.5]
+●	Plot total net_sales by channel as a bar chart, with a title and labeled axes. [1]
+●	Your code should not error out if channel has missing values. [0.5]
+Hint: groupby('channel').agg(...) with named aggregations keeps the column names clean.
+Q12. Build a class named CPGAnalyzer that wraps the reporting logic below. A skeleton is provided — complete each method.  [5 marks]
+class CPGAnalyzer:
+    def __init__(self, data):
+        self.data = data.copy()
+        if 'net_sales' not in self.data.columns:
+            # TODO: calculate net_sales here
+            pass
+ 
+    def category_summary(self):
+        # TODO: return total net_sales and total units_sold, per category
+        pass
+ 
+    def top_products(self, n=5):
+        # TODO: return the top n products by total net_sales
+        pass
+
+●	Complete __init__ so it stores a copy of the DataFrame and creates net_sales only if it doesn't already exist. [1]
+●	Complete category_summary() to return total net_sales and total units_sold for each category. [1.5]
+●	Complete top_products(n=5) to return the top n products ranked by total net_sales. [1.5]
+●	Create an object using df and display the output of both methods. Both methods must use the DataFrame stored inside the object, not the global df. [1]
+Q13. A business team wants a reusable monthly sales report.  [5 marks]
+●	Write monthly_cpg_report(data, output_file) that works on a copy of data and converts invoice_date to datetime using pd.to_datetime(). [0.5]
+●	Create a month column in YYYY-MM format (e.g. using dt.to_period('M').astype(str)). [0.5]
+●	Calculate net_sales if it isn't already present, then group by month to get: total net_sales, total units_sold, average customer_rating, and return percentage = (sum of returned_units / sum of units_sold) × 100. [1.5]
+●	Build a summary DataFrame with clear, readable column names. [0.5]
+●	Save the summary to output_file as a CSV, without the index. [0.5]
+●	Return the summary DataFrame. [0.5]
+●	Wrap the file-writing step in try/except, and print a clear message instead of crashing if the write fails (e.g. invalid path). [0.5]
+●	Call the function using df and save the result as monthly_cpg_performance.csv. [0.5]
