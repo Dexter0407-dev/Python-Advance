@@ -1,0 +1,70 @@
+ PYTHON CODING EXAMINATION
+Dataset-Based Practical Assessment
+Duration
+60 minutes	Total Marks
+25	Environment
+Jupyter Notebook
+Section A
+10 x 1 mark	Section B
+3 x 5 marks	Datase
+retail_orders.csv
+Instructions
+•	Answer all questions by writing and running Python code in the Jupyter Notebook provided for the examination.
+•	You may use the Python standard library, Pandas, NumPy, Matplotlib, and Seaborn.
+•	Prefer vectorized operations over unnecessary loops for Pandas and NumPy tasks.
+•	Do not modify the source dataset file.
+•	Do not hard-code answers that should be derived from the dataset.
+•	Write readable code. Partial credit may be awarded in the 5-mark questions.
+Dataset: retail_orders.csv
+The dataset contains 180 retail orders from January to June 2026.
+Discounted sales value = units x unit_price x (1 - discount_pct)
+SECTION A - Short Coding Tasks (10 marks)
+Column	Meaning
+order_id	Unique order identifier
+order_date	Date of order
+region, city	Sales geography
+product_category, product	Product information
+sales_channel	Online / Retail / Partner
+customer_tier	Bronze / Silver / Gold
+units	Quantity ordered
+unit_price	Price per unit before discount
+discount_pct	Discount as a decimal fraction
+delivery_days	Days taken to deliver
+customer_rating	Customer rating; a few values are missing
+returned	Yes or No
+Q1. Write a function named calculate_price() that accepts unit_price and an optional discount_pct argument (default value 0). The function should return the price of one unit after applying the discount. Use the unit_price and discount_pct values from the first row of the dataset to demonstrate your function. Also demonstrate that the function works when only unit_price is supplied. 
+Q2. Convert raw_values = ['18', '3.5', 'NA', '7'] into numeric values without allowing the notebook to stop on the invalid entry. Store failed convaersions as numpy.nan.
+Q3. Create a text file named returned_orders.txt containing the order_id of every returned order, one ID per line. Use a context manager, then display the first three IDs read back from the file.
+Q4. Using a Python standard-library module, display the size of retail_orders.csv in kilobytes, rounded to 2 decimal places. Do not hard-code the file size. 
+Q5. From the dataset, display the first 5 rows (after sorting) for Online orders with at least 8 units and a discount of at least 15%. Show only order_id, region, units, unit_price, and discount_pct, sorted by units descending and then unit_price descending.
+Q6. Among orders with a non-missing customer rating of at least 4.0, determine which product_category has the highest average discounted sales value per order. Your output should show the category and its average value.
+Q7. Create a new column delivery_status with value Late when delivery_days > 5, otherwise On Time, using a vectorized NumPy operation. Do not use a loop or DataFrame.apply.
+Q8. For orders that were not returned, calculate the 75th percentile of discounted sales value using NumPy and round the result to 2 decimals.
+Q9. Regional managers want to compare the proportion of orders returned across regions. Build one appropriate chart from the dataset. The chart must use return rate, not raw return count, and must include a meaningful title and axis labels.
+Q10. Create a class OrderValue whose constructor stores units, unit_price, and discount_pct. Add an instance method total() that returns the discounted sales value. Instantiate the class using the first row of the dataset and call total().
+SECTION B - Integrated Application Problems (15 marks)
+Q11. A sales manager wants a reusable regional summary. Write a function region_summary(df, region, min_units=1) that:
+1. checks that region exists in the dataset and that min_units is a positive integer; invalid input must raise ValueError; 
+2. keeps orders from the requested region where units >= min_units;
+3. calculates discounted sales value;
+4. returns one row per product_category with total_orders, total_units, net_sales, and return_rate_pct;
+5. sorts the result from highest to lowest net_sales and resets the index.
+Demonstrate the function for West with min_units=5. Then demonstrate one invalid call inside try/except so that the notebook continues and prints a friendly message.
+Q12. Operations wants to know whether slower deliveries are associated with worse outcomes.
+Using vectorized NumPy logic, create three delivery-risk groups:
+•	1-3 days -> Low
+•	4-6 days -> Medium
+•	7 or more days -> High
+Then:
+1. calculate average customer rating and return rate (%) for each risk group;
+2. exclude missing ratings only from the rating calculation - they must not remove those orders from the return-rate denominator;
+3. keep the output in the logical order Low, Medium, High;
+4. create one appropriate visualization comparing return rate across the three groups, with clear labels and title;
+5. add one Markdown sentence below the chart stating which group has the highest return rate, based on your computed result.
+Q13. Build a reusable reporting class named SalesReport.
+1. __init__(self, df) stores the DataFrame for the object;
+2. top_categories(self, n=3) returns the top n product categories by total discounted sales value, with columns product_category, net_sales, and avg_rating;
+3. n must be a positive integer; otherwise raise ValueError;
+4. save_top_categories(self, path, n=3) must save that summary as a CSV file. If an OS/file error occurs, handle it without stopping the notebook and return False; return True after a successful save;
+5. instantiate the class, save the top 3 categories to top_categories.csv, read that file back with Pandas, and display it.
+Do not refer to a global df from inside the class methods. The DataFrame should be passed to the class when an object is created and stored as an instance attribute. All class methods should use this stored DataFrame
