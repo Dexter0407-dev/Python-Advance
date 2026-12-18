@@ -1,0 +1,60 @@
+PYTHON CODING ASSESSMENT
+Insurance Industry - Practice Set 2 for Attempt 2
+Duration
+90 Minutes	Total Marks
+25
+
+Instructions
+•	Answer all questions using executable Python code.
+•	Load insurance_claims_practice_set_2.csv into a DataFrame named df before starting.
+•	Do not hard-code results that can be derived from the dataset.
+•	These practice papers are designed to prepare you for Attempt 2. Questions test the same skills using different business scenarios.
+•	Section A: 10 x 1 mark = 10 marks. Section B: 3 x 5 marks = 15 marks.
+Dataset Fields
+Field	Description	Field	Description
+claim_id	Unique identifier for each insurance claim.	policy_id	Identifier of the policy linked to the claim.
+claim_date	Date on which the claim was registered.	policy_start_date	Date on which the insurance policy became active.
+product	Insurance product such as Motor, Health, Travel, Home, or Life.	claim_type	Type of loss or event for which the claim was raised.
+region	Geographic region associated with the claim.	sales_channel	Channel through which the policy was sold.
+customer_age	Age of the policyholder in years.-	annual_premium	Annual premium charged for the policy.
+claim_amount	Amount requested by the customer in the claim.	deductible	Amount to be borne by the customer before insurer payout.
+approved_amount	Amount approved by the insurer; may be missing for unresolved claims.	claim_status	Current status such as Approved, Pending, or Rejected.
+fraud_score	Fraud-risk score between 0 and 1.	documents_complete	Whether required claim documents are complete (Yes/No).
+settlement_days	Days taken to settle the claim; may be missing for unresolved claims.	customer_satisfaction	Customer satisfaction score; some values may be missing.
+renewal_flag	Whether the customer renewed the policy (Yes/No).		
+Section A - 10 x 1 Mark
+Q1. Write a function approval_percentage(claim_amount, approved_amount) that returns approved_amount / claim_amount x 100. Test it using the first Approved claim.  [1 mark]
+Q2. Convert settlement_days for non-missing rows into a NumPy array and print the 25th and 75th percentiles.  [1 mark]
+Q3. Print the number of unique policy_id values and the number of unique claim_type values in df.  [1 mark]
+Q4. Create a column customer_age_group: "Under 40" for ages below 40 and "40+" otherwise, using a lambda function with apply().  [1 mark]
+Q5. Write code that tries to save the first 10 rows of df to sample_claims.csv. If writing fails, print a useful error message instead of crashing.  [1 mark]
+Q6. Create a new DataFrame named renewed_approved containing rows where claim_status is "Approved" and renewal_flag is "Yes". Do not modify df.  [1 mark]
+Q7. Import only the sqrt function from math and print the square root of the total number of claims in the dataset.  [1 mark]
+Q8. Using Pandas, display the top 3 claim_type values by average fraud_score, highest first.  [1 mark]
+Q9. Create a pivot table showing average claim_amount by product and region.  [1 mark]
+Q10. Create a scatter plot of annual_premium versus claim_amount. Add a title and label both axes.  [1 mark]
+Section B - 3 x 5 Marks
+Q11. Settlement Quality Review [5 marks] 
+•	For Approved claims, create settlement_efficiency = approved_amount / settlement_days. Exclude rows where settlement_days is missing or zero. [1 mark]
+•	Build a product-level summary with Approved claim count, average approved_amount, average settlement_days, and average customer_satisfaction. [1.5 marks]
+•	Add a satisfaction_gap column equal to 5 - average customer_satisfaction. [0.5 mark]
+•	Sort the summary by average settlement_days from lowest to highest and display it with clear names. [0.5 mark]
+•	Create a chart comparing average customer_satisfaction across products. [1 mark]
+•	Ensure missing settlement_days or customer_satisfaction values are handled correctly. [0.5 mark]
+Q12. FraudScreen Class [5 marks]
+•	Create a class FraudScreen that accepts a DataFrame and stores a copy in self.data. [1 mark]
+•	Add a method score_summary() that returns claim count and average fraud_score for each claim_type. [1 mark]
+•	Add a method review_queue(min_score=0.65) that returns Pending or Approved claims at or above min_score with claim_id, claim_status, claim_amount, fraud_score, and documents_complete. [1.5 marks]
+•	Add a method incomplete_rate() that returns the percentage of claims where documents_complete is "No". [0.5 mark]
+•	Create an object using df and display the outputs of all three methods. Use self.data inside the methods. [1 mark]
+
+ Q13. Regional Customer Outcome Report [5 marks]
+•	Write regional_outcome_report(data, output_file) that works on a copy of the supplied data. [0.5 mark]
+•	For each region, calculate total claims, average customer_satisfaction, number of renewals, and total approved_amount. [1.5 marks]
+•	Calculate renewal_rate = renewals / total claims x 100. [0.5 mark]
+•	Calculate approval_rate = Approved claims / total claims x 100 and include it in the same summary. [0.5 mark]
+•	Return the summary with clear column names and sort by renewal_rate descending. [0.5 mark]
+•	Save the summary to output_file without the DataFrame index. [0.5 mark]
+•	Use try/except around the file-writing step and print a useful message if saving fails. [0.5 mark]
+•	Call the function and save the result as regional_customer_outcomes.csv. [0.5 mark]
+End of Practice Assessment
