@@ -1,0 +1,58 @@
+PYTHON CODING ASSESSMENT
+Insurance Industry - Practice Set 1 for Attempt 2
+Duration
+90 Minutes	Total Marks
+25
+
+Instructions
+•	Answer all questions using executable Python code.
+•	Load insurance_claims_practice_set_1.csv into a DataFrame named df before starting.
+•	Do not hard-code results that can be derived from the dataset.
+•	These practice papers are designed to prepare you for Attempt 2. Questions test the same skills using different business scenarios.
+•	Section A: 10 x 1 mark = 10 marks. Section B: 3 x 5 marks = 15 marks.
+Dataset Fields
+Field	Description	Field	Description
+claim_id	Unique identifier for each insurance claim.	policy_id	Identifier of the policy linked to the claim.
+claim_date	Date on which the claim was registered.	policy_start_date	Date on which the insurance policy became active.
+product	Insurance product such as Motor, Health, Travel, Home, or Life.	claim_type	Type of loss or event for which the claim was raised.
+region	Geographic region associated with the claim.	sales_channel	Channel through which the policy was sold.
+customer_age	Age of the policyholder in years.	annual_premium	Annual premium charged for the policy.
+claim_amount	Amount requested by the customer in the claim.	deductible	Amount to be borne by the customer before insurer payout.
+approved_amount	Amount approved by the insurer; may be missing for unresolved claims.	claim_status	Current status such as Approved, Pending, or Rejected.
+fraud_score	Fraud-risk score between 0 and 1.	documents_complete	Whether required claim documents are complete (Yes/No).
+settlement_days	Days taken to settle the claim; may be missing for unresolved claims.	customer_satisfaction	Customer satisfaction score; some values may be missing.
+renewal_flag	Whether the customer renewed the policy (Yes/No).		
+Section A - 10 x 1 Mark
+Q1. Write a function net_claim(claim_amount, deductible) that returns claim_amount - deductible. Test it using the first row of df and print the result.  [1 mark]
+Q2. Convert annual_premium into a NumPy array and print the median annual premium and the number of premiums above the median.  [1 mark]
+Q3. Display the count of missing values for only those columns that contain at least one missing value.  [1 mark]
+Q4. Convert claim_date and policy_start_date to datetime and create policy_tenure_days as the number of days between them. Display the first 5 claim_id and policy_tenure_days values.  [1 mark]
+Q5. Write code that attempts to open a file named underwriting_notes.txt. If it is not found, print "Underwriting notes unavailable" instead of stopping execution.  [1 mark]
+Q6. Create a column claim_size using apply(): "Large" when claim_amount is at least 150000, otherwise "Regular".  [1 mark]
+Q7. Import only the ceil function from math and print the average customer_age rounded up to the next whole number.  [1 mark]
+Q8. Create a DataFrame named open_incomplete containing Pending claims where documents_complete is "No". Show claim_id, product, claim_amount, and sales_channel.  [1 mark]
+Q9. Find the sales_channel with the highest average annual_premium. Print the channel and the average premium.  [1 mark]
+Q10. Create a bar chart showing the total claim_amount by region. Add a meaningful title and axis labels.  [1 mark]
+Section B - 3 x 5 Marks
+Q11. Channel Performance Review [5 marks]
+•	Create a derived column net_exposure = claim_amount - deductible. [1 mark]
+•	For each sales_channel, calculate claim count, total net_exposure, average fraud_score, and the percentage of claims with documents_complete = "Yes". Handle missing sales_channel values sensibly. [1.5 marks]
+•	Sort the summary by total net_exposure from highest to lowest. [0.5 mark]
+•	Display the summary with clear column names. [0.5 mark]
+•	Create a bar chart comparing total net_exposure across sales channels. [1 mark]
+•	Ensure missing sales_channel values do not cause the analysis to fail. [0.5 mark]
+Q12. ClaimPortfolio Class [5 marks]
+•	Create a class ClaimPortfolio that accepts a DataFrame and stores a copy in self.data. [1 mark]
+•	Add a method approved_summary() that returns total approved_amount and average settlement_days for each product using Approved claims only. [1.5 marks]
+•	Add a method risky_claims(threshold=0.75) that returns claim_id, product, claim_amount, and fraud_score for claims at or above the threshold, sorted by fraud_score descending. [1.5 marks]
+•	Create an object using df and display the output of both methods. Methods must use self.data rather than the global df. [1 mark]
+
+ X`Q13. Quarterly Claims Report [5 marks]
+•	Write quarterly_claim_report(data, output_file) that works on a copy of data, converts claim_date to datetime, and creates a quarter column such as 2026Q1. [1 mark]
+•	For each quarter, calculate claim count, total claim_amount, average annual_premium, and number of Rejected claims. [1.5 marks]
+•	Calculate rejection_rate = Rejected claims / total claims x 100. [0.5 mark]
+•	Return a summary DataFrame with clear column names. [0.5 mark]
+•	Save the summary to output_file without the index. [0.5 mark]
+•	Handle a file-writing error using try/except and print a useful message. [0.5 mark]
+•	Call the function and save the result as quarterly_claims_practice.csv. [0.5 mark]
+        End of Practice Assessment
